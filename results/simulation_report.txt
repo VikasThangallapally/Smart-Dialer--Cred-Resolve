@@ -1,0 +1,35 @@
+Scenario A - low answer rate
+------------------------------------------------------------
+Agent utilization:       0.40
+Calls initiated:         8
+Calls connected:         2
+Calls failed:            6
+Pacing recommendations:  [5, 2, 2, 1]
+Safety decisions:        ['APPROVE', 'FALLBACK_TO_PROGRESSIVE', 'FALLBACK_TO_PROGRESSIVE', 'FALLBACK_TO_PROGRESSIVE']
+
+Scenario B - balanced campaign
+------------------------------------------------------------
+Agent utilization:       1.00
+Calls initiated:         15
+Calls connected:         10
+Calls failed:            5
+Pacing recommendations:  [5, 5, 2, 3]
+Safety decisions:        ['APPROVE', 'APPROVE', 'APPROVE', 'APPROVE']
+
+Scenario C - high answer rate, long talk
+------------------------------------------------------------
+Agent utilization:       1.00
+Calls initiated:         18
+Calls connected:         14
+Calls failed:            4
+Pacing recommendations:  [5, 5, 4, 4]
+Safety decisions:        ['APPROVE', 'APPROVE', 'APPROVE', 'APPROVE']
+
+Scenario D - changing conditions
+------------------------------------------------------------
+Agent utilization:       0.50
+Calls initiated:         7
+Calls connected:         2
+Calls failed:            5
+Pacing recommendations:  [5, 2, 0, 2]
+Safety decisions:        ['APPROVE', 'FALLBACK_TO_PROGRESSIVE', 'REJECT', 'FALLBACK_TO_PROGRESSIVE']

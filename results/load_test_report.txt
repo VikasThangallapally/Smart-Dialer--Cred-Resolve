@@ -1,0 +1,33 @@
+SmartDialer lightweight load-test report
+========================================================================
+
+100 agents
+  Processing time:        0.007s
+  Calls processed:        100
+  Allocation success:     100.0%
+  Safety decisions:       {'APPROVE': 1}
+  Failed operations:      0
+  Approx. throughput:     16871.1 calls/s
+  Likely bottleneck:      allocation queries and transaction overhead
+
+1,000 agents
+  Processing time:        0.029s
+  Calls processed:        100
+  Allocation success:     100.0%
+  Safety decisions:       {'APPROVE': 1}
+  Failed operations:      0
+  Approx. throughput:     4086.2 calls/s
+  Likely bottleneck:      allocation queries and transaction overhead
+
+10,000 agents
+  Processing time:        0.229s
+  Calls processed:        100
+  Allocation success:     100.0%
+  Safety decisions:       {'APPROVE': 1}
+  Failed operations:      0
+  Approx. throughput:     519.2 calls/s
+  Likely bottleneck:      repeated agent/borrower scans and SQLite write transactions
+
+Bottleneck summary
+------------------------------------------------------------------------
+At 100 agents the prototype is dominated by normal transaction overhead. At 1,000 agents, repeated selection scans become more visible. At 10,000 agents, SQLite scans, sorting, and per-allocation write transactions are the likely bottlenecks. A production system would add indexes and batch or queue work, but those optimizations are intentionally outside this test.
